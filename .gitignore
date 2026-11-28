@@ -1,0 +1,49 @@
+# ---- Kimlik bilgileri / sırlar (ASLA commit etmeyin) ----
+.env
+.env.*
+*.key
+*.pem
+auth.json
+credentials.json
+.netrc
+secrets/
+.evren-key
+
+# ---- OpenCode yerel yapılandırması ----
+opencode.jsonc
+!opencode.example.jsonc
+
+# ---- Graphify üretilen çıktılar ----
+graphify-out/
+graphify-cache/
+.graphify/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Hugging Face yerel önbellek ----
+.cache/huggingface/
+hf-cache/
+
+# ---- Veri setleri (büyük dosyalar LFS ile ayrıca yönetilmeli) ----
+data/raw/
+*.parquet.*
+
+# ---- Editör / işletim sistemi ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Günlükler ----
+*.log
+logs/
