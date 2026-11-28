@@ -1,0 +1,126 @@
+{
+  // ============================================================================
+  //  EVREN + OpenCode + Graphify + Hugging Face  —  ÖRNEK YAPILANDIRMA ŞABLONU
+  // ----------------------------------------------------------------------------
+  //  KULLANIM:
+  //    1) Bu dosyayı ~/.config/opencode/opencode.jsonc olarak kopyalayın.
+  //    2) Anahtarları ASLA buraya yazmayın. Aşağıdaki {env:...} yer tutucuları
+  //       OpenCode tarafından çalışma zamanında ortam değişkeninden okunur.
+  //    3) Ortam değişkenlerini tanımlayın:
+  //         Windows PowerShell : setx EVREN_API_KEY "..."
+  //                              setx HF_TOKEN "hf_..."
+  //         Bash / zsh         : export EVREN_API_KEY="..."
+  //                              export HF_TOKEN="hf_..."
+  // ----------------------------------------------------------------------------
+  //  NOT: JSONC formatıdır; // ve /* */ yorumlarına izin verilir.
+  // ============================================================================
+
+  "$schema": "https://opencode.ai/config.json",
+
+  // ---------------------------------------------------------------------------
+  //  SAĞLAYICILAR
+  // ---------------------------------------------------------------------------
+  "provider": {
+    // -------------------------------------------------------------------
+    //  EVREN LLM — OpenAI uyumlu ulusal/yerel model servisi
+    // -------------------------------------------------------------------
+    "evren": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "EVREN LLM",
+      "options": {
+        "baseURL": "https://evren-llmapi.ssyz.org.tr/v1",
+        // Ortam değişkeninden okunur. Alternatif: "{file:~/.config/opencode/.evren-key}"
+        "apiKey": "{env:EVREN_API_KEY}"
+      },
+      "models": {
+        "auto": {
+          "name": "EVREN Auto",
+          "limit": { "context": 32768, "output": 16384 }
+        },
+        "qwen3.8-flash-next": {
+          "name": "Qwen 3.8 Flash Next",
+          "limit": { "context": 262144, "output": 16384 }
+        },
+        "glm-5.3": {
+          "name": "GLM 5.3",
+          "limit": { "context": 524288, "output": 16384 }
+        },
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "limit": { "context": 1048576, "output": 65536 }
+        },
+        "qwen3-vl-30b": {
+          "name": "Qwen3 VL 30B (görsel)",
+          "limit": { "context": 262144, "output": 16384 }
+        },
+        "gemma-4-31b": {
+          "name": "Gemma 4 31B",
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    },
+
+    // -------------------------------------------------------------------
+    //  Hugging Face Router — açık modellere yedek/karşılaştırma erişimi
+    // -------------------------------------------------------------------
+    "huggingface": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Hugging Face Router",
+      "options": {
+        "baseURL": "https://router.huggingface.co/v1",
+        "apiKey": "{env:HF_TOKEN}"
+      },
+      "models": {
+        "Qwen/Qwen2.5-Coder-32B-Instruct:fastest": {
+          "name": "Qwen 2.5 Coder 32B (HF)"
+        },
+        "deepseek-ai/DeepSeek-R1:fastest": {
+          "name": "DeepSeek R1 (HF)"
+        },
+        "google/gemma-3-27b-it:fastest": {
+          "name": "Gemma 3 27B (HF)"
+        }
+      }
+    }
+  },
+
+  // ---------------------------------------------------------------------------
+  //  VARSAYILAN MODELLER
+  // ---------------------------------------------------------------------------
+  "model": "evren/glm-5.3",
+  "small_model": "evren/deepseek-v4.1-flash",
+
+  // ---------------------------------------------------------------------------
+  //  MCP SUNUCULARI
+  // ---------------------------------------------------------------------------
+  "mcp": {
+    // Hugging Face uzak MCP sunucusu: Hub araması, model/veri seti inceleme
+    "hf-mcp": {
+      "type": "remote",
+      "url": "https://huggingface.co/mcp",
+      "enabled": true,
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:HF_TOKEN}"
+      }
+    }
+  },
+
+  // ---------------------------------------------------------------------------
+  //  EKLENTİLER  —  Graphify bilgi grafiği motoru
+  // ---------------------------------------------------------------------------
+  "plugin": [
+    // Graphify eklentisinin yerel yolu (kendi kurulumunuza göre düzeltin).
+    ".config/opencode/plugins/graphify.js"
+  ],
+
+  // ---------------------------------------------------------------------------
+  //  İZİNLER
+  //  Kamu verisiyle çalışırken daha sıkı tutun: örneğin "edit": "ask".
+  // ---------------------------------------------------------------------------
+  "permission": {
+    "edit": "allow",
+    "bash": "ask",
+    "webfetch": "ask"
+  }
+}
